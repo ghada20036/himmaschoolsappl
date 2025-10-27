@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدارس الهمة العلمية الأهلية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+        
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #f97316 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #1e3a8a, #3b82f6);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #1e40af, #2563eb);
+            transform: translateY(-2px);
+        }
+        
+        .btn-orange {
+            background: linear-gradient(45deg, #ea580c, #f97316);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-orange:hover {
+            background: linear-gradient(45deg, #dc2626, #ea580c);
+            transform: translateY(-2px);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .table-container {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .notification-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-full">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center">
+                        <span class="text-2xl font-bold text-blue-900">🎓</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold">مدارس الهمة العلمية الأهلية</h1>
+                        <p class="text-blue-100">نحو مستقبل تعليمي مشرق</p>
+                    </div>
+                </div>
+                <div class="hidden md:block text-left">
+                    <p class="text-sm">📞 04420927 | 779492227 | 714442137</p>
+                    <p class="text-sm">📧 alhimmaschools@</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Welcome Section -->
+        <div id="welcomeSection" class="text-center mb-12 fade-in">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">مرحباً بكم في منصة مدارس الهمة</h2>
+            <p class="text-xl text-gray-600 mb-8">منصة تعليمية شاملة لخدمة الطلاب والإدارة</p>
+            
+            <div class="text-center mb-8">
+                <p class="text-lg text-gray-700 font-semibold">إعداد وبرمجة: أ. غادة الحيدري</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Student Login Card -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="text-6xl mb-4">👨‍🎓</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">دخول الطلاب</h3>
+                    <p class="text-gray-600 mb-6">ادخل إلى حسابك الشخصي لعرض درجاتك وبياناتك الأكاديمية</p>
+                    <button onclick="showStudentLogin()" class="btn-primary text-white px-8 py-3 rounded-lg font-semibold w-full">
+                        تسجيل الدخول
+                    </button>
+                </div>
+                
+                <!-- Admin Login Card -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="text-6xl mb-4">👨‍💼</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">دخول الإدارة</h3>
+                    <p class="text-gray-600 mb-6">لوحة تحكم شاملة لإدارة بيانات الطلاب والنظام</p>
+                    <button onclick="showAdminLogin()" class="btn-orange text-white px-8 py-3 rounded-lg font-semibold w-full">
+                        دخول الإدارة
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Login Form -->
+        <div id="studentLoginForm" class="hidden max-w-md mx-auto bg-white rounded-xl shadow-lg p-8 fade-in">
+            <div class="text-center mb-6">
+                <div class="text-5xl mb-4">👨‍🎓</div>
+                <h3 class="text-2xl font-bold text-gray-800">دخول الطلاب</h3>
+            </div>
+            
+            <form onsubmit="studentLogin(event)">
+                <div class="mb-4">
+                    <label for="studentUsername" class="block text-gray-700 font-semibold mb-2">اسم المستخدم</label>
+                    <input type="text" id="studentUsername" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                
+                <div class="mb-6">
+                    <label for="studentPassword" class="block text-gray-700 font-semibold mb-2">كلمة المرور</label>
+                    <input type="password" id="studentPassword" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                
+                <button type="submit" class="btn-primary text-white px-8 py-3 rounded-lg font-semibold w-full mb-4">
+                    دخول
+                </button>
+                
+                <div class="text-center">
+                    <p class="text-sm text-gray-600 mb-2">نسيت كلمة المرور؟</p>
+                    <p class="text-sm text-blue-600">تواصل مع الإدارة على: 779492227</p>
+                </div>
+                
+                <button type="button" onclick="showWelcome()" class="text-gray-500 hover:text-gray-700 mt-4 w-full">
+                    ← العودة للرئيسية
+                </button>
+            </form>
+        </div>
+
+        <!-- Admin Login Form -->
+        <div id="adminLoginForm" class="hidden max-w-md mx-auto bg-white rounded-xl shadow-lg p-8 fade-in">
+            <div class="text-center mb-6">
+                <div class="text-5xl mb-4">👨‍💼</div>
+                <h3 class="text-2xl font-bold text-gray-800">دخول الإدارة</h3>
+            </div>
+            
+            <form onsubmit="adminLogin(event)">
+                <div class="mb-4">
+                    <label for="adminUsername" class="block text-gray-700 font-semibold mb-2">اسم المستخدم الإداري</label>
+                    <input type="text" id="adminUsername" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                </div>
+                
+                <div class="mb-6">
+                    <label for="adminPassword" class="block text-gray-700 font-semibold mb-2">كلمة المرور</label>
+                    <input type="password" id="adminPassword" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                </div>
+                
+                <button type="submit" class="btn-orange text-white px-8 py-3 rounded-lg font-semibold w-full mb-4">
+                    دخول الإدارة
+                </button>
+                
+                <button type="button" onclick="showWelcome()" class="text-gray-500 hover:text-gray-700 mt-4 w-full">
+                    ← العودة للرئيسية
+                </button>
+            </form>
+        </div>
+
+        <!-- Student Dashboard -->
+        <div id="studentDashboard" class="hidden fade-in">
+            <!-- Student Info Header -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <div class="flex items-center space-x-6 space-x-reverse">
+                    <div class="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center">
+                        <span class="text-3xl">👨‍🎓</span>
+                    </div>
+                    <div>
+                        <h2 id="studentName" class="text-2xl font-bold text-gray-800">أحمد محمد علي</h2>
+                        <p id="studentGrade" class="text-lg text-gray-600">الصف السابع الأساسي</p>
+                        <p id="studentId" class="text-sm text-gray-500">رقم الطالب: 2024001</p>
+                    </div>
+                    <div class="mr-auto">
+                        <button onclick="logout()" class="text-red-500 hover:text-red-700 font-semibold">
+                            تسجيل الخروج
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Menu -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-8">
+                <button onclick="showGrades()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">📊</div>
+                    <h3 class="font-bold text-gray-800">العلامات الدراسية</h3>
+                </button>
+                
+                <button onclick="showAttendance()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">📅</div>
+                    <h3 class="font-bold text-gray-800">الحضور والغياب</h3>
+                </button>
+                
+                <button onclick="showFees()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">💰</div>
+                    <h3 class="font-bold text-gray-800">الرسوم الدراسية</h3>
+                </button>
+                
+                <button onclick="showActivities()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">🎉</div>
+                    <h3 class="font-bold text-gray-800">الأنشطة</h3>
+                </button>
+                
+                <button onclick="showNotifications()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center relative">
+                    <div class="text-4xl mb-3">🔔</div>
+                    <h3 class="font-bold text-gray-800">الإشعارات</h3>
+                    <span class="notification-badge absolute top-2 left-2 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center">3</span>
+                </button>
+                
+                <button onclick="showContact()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">📞</div>
+                    <h3 class="font-bold text-gray-800">التواصل</h3>
+                </button>
+            </div>
+
+            <!-- Content Area -->
+            <div id="studentContent" class="bg-white rounded-xl shadow-lg p-6">
+                <div class="text-center py-12">
+                    <div class="text-6xl mb-4">🎓</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">مرحباً بك في حسابك الشخصي</h3>
+                    <p class="text-gray-600">اختر من القائمة أعلاه لعرض المعلومات المطلوبة</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="hidden fade-in">
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">لوحة التحكم الإدارية</h2>
+                        <p class="text-gray-600">إدارة شاملة لجميع بيانات المدرسة</p>
+                    </div>
+                    <button onclick="logout()" class="text-red-500 hover:text-red-700 font-semibold">
+                        تسجيل الخروج
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Menu -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-8">
+                <button onclick="showStudentManagement()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">👥</div>
+                    <h3 class="font-bold text-gray-800">إدارة الطلاب</h3>
+                </button>
+                
+                <button onclick="showGradeManagement()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">📊</div>
+                    <h3 class="font-bold text-gray-800">إدارة العلامات</h3>
+                </button>
+                
+                <button onclick="showAttendanceManagement()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">📅</div>
+                    <h3 class="font-bold text-gray-800">إدارة الحضور</h3>
+                </button>
+                
+                <button onclick="showFeesManagement()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">💰</div>
+                    <h3 class="font-bold text-gray-800">إدارة الرسوم</h3>
+                </button>
+                
+                <button onclick="showActivityManagement()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">🎉</div>
+                    <h3 class="font-bold text-gray-800">إدارة الأنشطة</h3>
+                </button>
+                
+                <button onclick="showNotificationManagement()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">🔔</div>
+                    <h3 class="font-bold text-gray-800">إدارة الإشعارات</h3>
+                </button>
+            </div>
+
+            <!-- Admin Content Area -->
+            <div id="adminContent" class="bg-white rounded-xl shadow-lg p-6">
+                <div class="text-center py-12">
+                    <div class="text-6xl mb-4">👨‍💼</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">مرحباً بك في لوحة التحكم</h3>
+                    <p class="text-gray-600">اختر من القائمة أعلاه لإدارة البيانات</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="text-lg font-bold mb-4">مدارس الهمة العلمية الأهلية</h4>
+                    <p class="text-gray-300">تعليم متميز لمستقبل مشرق</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">معلومات التواصل</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p>📞 الهاتف الأرضي: 04420927</p>
+                        <p>📱 الهواتف: 779492227 - 714442137</p>
+                        <p>📧 البريد: alhimmaschools@</p>
+                        <p>📍 العنوان: اليمن - إب - المشنة - دار القدسي</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">تابعونا</h4>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#" class="text-blue-400 hover:text-blue-300 text-2xl">📘</a>
+                        <a href="#" class="text-pink-400 hover:text-pink-300 text-2xl">📷</a>
+                        <a href="#" class="text-green-400 hover:text-green-300 text-2xl">📱</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">© 2024 مدارس الهمة العلمية الأهلية - جميع الحقوق محفوظة</p>
+                <p class="text-gray-400 mt-2">إعداد وبرمجة: أ. غادة الحيدري</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample data storage
+        let currentUser = null;
+        let currentUserType = null;
+        
+        // Sample student data
+        const studentsData = {
+            'student1': {
+                username: 'student1',
+                password: '123456',
+                name: 'أحمد محمد علي',
+                grade: 'الصف السابع الأساسي',
+                id: '2024001',
+                grades: {
+                    'نوفمبر': { 'القرآن': 95, 'الإسلامية': 88, 'اللغة العربية': 92, 'اللغة الإنجليزية': 85, 'الرياضيات': 90, 'العلوم': 87, 'الاجتماعيات': 89, 'الحاسوب': 94 },
+                    'ديسمبر': { 'القرآن': 93, 'الإسلامية': 90, 'اللغة العربية': 88, 'اللغة الإنجليزية': 87, 'الرياضيات': 92, 'العلوم': 89, 'الاجتماعيات': 91, 'الحاسوب': 96 },
+                    'يناير': { 'القرآن': 97, 'الإسلامية': 92, 'اللغة العربية': 90, 'اللغة الإنجليزية': 89, 'الرياضيات': 94, 'العلوم': 91, 'الاجتماعيات': 93, 'الحاسوب': 98 }
+                },
+                attendance: generateAttendanceData(),
+                fees: { total: 500000, paid: 300000, remaining: 200000 },
+                notifications: [
+                    { type: 'تنبيه', message: 'موعد الامتحان النهائي يوم الأحد القادم', date: '2024-01-15' },
+                    { type: 'تهنئة', message: 'تهانينا لحصولك على المركز الأول في مادة الحاسوب', date: '2024-01-10' },
+                    { type: 'تنويه', message: 'يرجى إحضار الكتب المطلوبة غداً', date: '2024-01-08' }
+                ],
+                activities: [
+                    {
+                        title: 'مسابقة الرياضيات',
+                        description: 'حصل الطالب على المركز الأول في مسابقة الرياضيات على مستوى المدرسة',
+                        icon: '🏆',
+                        gradient: 'from-blue-400 to-purple-500',
+                        date: '2024-01-15',
+                        media: []
+                    },
+                    {
+                        title: 'معرض الفنون',
+                        description: 'مشاركة متميزة في معرض الفنون التشكيلية السنوي',
+                        icon: '🎨',
+                        gradient: 'from-green-400 to-blue-500',
+                        date: '2024-01-10',
+                        media: []
+                    },
+                    {
+                        title: 'يوم القراءة',
+                        description: 'مشاركة فعالة في فعاليات اليوم العالمي للقراءة',
+                        icon: '📚',
+                        gradient: 'from-yellow-400 to-orange-500',
+                        date: '2024-01-05',
+                        media: []
+                    },
+                    {
+                        title: 'البطولة الرياضية',
+                        description: 'عضو في فريق كرة القدم الفائز بالبطولة المدرسية',
+                        icon: '⚽',
+                        gradient: 'from-red-400 to-pink-500',
+                        date: '2023-12-28',
+                        media: []
+                    }
+                ]
+            }
+        };
+        
+        // Admin credentials
+        const adminCredentials = {
+            username: 'admin',
+            password: 'admin123'
+        };
+        
+        function generateAttendanceData() {
+            const attendance = {};
+            const months = ['نوفمبر', 'ديسمبر', 'يناير'];
+            months.forEach(month => {
+                attendance[month] = {};
+                for (let day = 1; day <= 30; day++) {
+                    attendance[month][day] = Math.random() > 0.1 ? 'حاضر' : 'غائب';
+                }
+            });
+            return attendance;
+        }
+        
+        // Navigation functions
+        function showWelcome() {
+            hideAllSections();
+            document.getElementById('welcomeSection').classList.remove('hidden');
+        }
+        
+        function showStudentLogin() {
+            hideAllSections();
+            document.getElementById('studentLoginForm').classList.remove('hidden');
+        }
+        
+        function showAdminLogin() {
+            hideAllSections();
+            document.getElementById('adminLoginForm').classList.remove('hidden');
+        }
+        
+        function hideAllSections() {
+            const sections = ['welcomeSection', 'studentLoginForm', 'adminLoginForm', 'studentDashboard', 'adminDashboard'];
+            sections.forEach(section => {
+                document.getElementById(section).classList.add('hidden');
+            });
+        }
+        
+        // Login functions
+        function studentLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('studentUsername').value;
+            const password = document.getElementById('studentPassword').value;
+            
+            if (studentsData[username] && studentsData[username].password === password) {
+                currentUser = username;
+                currentUserType = 'student';
+                loadStudentDashboard();
+            } else {
+                showCustomAlert('خطأ في تسجيل الدخول', 'اسم المستخدم أو كلمة المرور غير صحيحة');
+            }
+        }
+        
+        function adminLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            if (username === adminCredentials.username && password === adminCredentials.password) {
+                currentUser = username;
+                currentUserType = 'admin';
+                loadAdminDashboard();
+            } else {
+                showCustomAlert('خطأ في تسجيل الدخول', 'بيانات الدخول غير صحيحة');
+            }
+        }
+        
+        function logout() {
+            currentUser = null;
+            currentUserType = null;
+            showWelcome();
+        }
+        
+        function loadStudentDashboard() {
+            hideAllSections();
+            const student = studentsData[currentUser];
+            document.getElementById('studentName').textContent = student.name;
+            document.getElementById('studentGrade').textContent = student.grade;
+            document.getElementById('studentId').textContent = `رقم الطالب: ${student.id}`;
+            document.getElementById('studentDashboard').classList.remove('hidden');
+        }
+        
+        function loadAdminDashboard() {
+            hideAllSections();
+            document.getElementById('adminDashboard').classList.remove('hidden');
+        }
+        
+        // Student dashboard functions
+        function showGrades() {
+            const student = studentsData[currentUser];
+            const content = document.getElementById('studentContent');
+            
+            let html = `
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">📊 العلامات الدراسية</h3>
+                </div>
+                <div class="table-container">
+                    <table class="w-full border-collapse border border-gray-300">
+                        <thead>
+                            <tr class="bg-blue-50">
+                                <th class="border border-gray-300 px-4 py-3 text-right font-bold">المادة</th>
+                                <th class="border border-gray-300 px-4 py-3 text-center font-bold">نوفمبر</th>
+                                <th class="border border-gray-300 px-4 py-3 text-center font-bold">ديسمبر</th>
+                                <th class="border border-gray-300 px-4 py-3 text-center font-bold">يناير</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            const subjects = ['القرآن', 'الإسلامية', 'اللغة العربية', 'اللغة الإنجليزية', 'الرياضيات', 'العلوم', 'الاجتماعيات', 'الحاسوب'];
+            
+            subjects.forEach(subject => {
+                html += `
+                    <tr class="hover:bg-gray-50">
+                        <td class="border border-gray-300 px-4 py-3 font-semibold">${subject}</td>
+                        <td class="border border-gray-300 px-4 py-3 text-center">${student.grades['نوفمبر'][subject]}</td>
+                        <td class="border border-gray-300 px-4 py-3 text-center">${student.grades['ديسمبر'][subject]}</td>
+                        <td class="border border-gray-300 px-4 py-3 text-center">${student.grades['يناير'][subject]}</td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            content.innerHTML = html;
+        }
+        
+        function showAttendance() {
+            const student = studentsData[currentUser];
+            const content = document.getElementById('studentContent');
+            
+            let html = `
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">📅 الحضور والغياب</h3>
+                </div>
+                <div class="mb-4">
+                    <select id="attendanceMonth" onchange="updateAttendanceView()" class="px-4 py-2 border border-gray-300 rounded-lg">
+                        <option value="نوفمبر">نوفمبر</option>
+                        <option value="ديسمبر">ديسمبر</option>
+                        <option value="يناير">يناير</option>
+                    </select>
+                </div>
+                <div id="attendanceTable"></div>
+            `;
+            
+            content.innerHTML = html;
+            updateAttendanceView();
+        }
+        
+        function updateAttendanceView() {
+            const student = studentsData[currentUser];
+            const selectedMonth = document.getElementById('attendanceMonth').value;
+            const attendanceData = student.attendance[selectedMonth];
+            
+            let html = `
+                <div class="grid grid-cols-7 gap-2 mb-4">
+                    <div class="text-center font-bold p-2">الأحد</div>
+                    <div class="text-center font-bold p-2">الاثنين</div>
+                    <div class="text-center font-bold p-2">الثلاثاء</div>
+                    <div class="text-center font-bold p-2">الأربعاء</div>
+                    <div class="text-center font-bold p-2">الخميس</div>
+                    <div class="text-center font-bold p-2">الجمعة</div>
+                    <div class="text-center font-bold p-2">السبت</div>
+            `;
+            
+            for (let day = 1; day <= 30; day++) {
+                const status = attendanceData[day];
+                const statusClass = status === 'حاضر' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800';
+                html += `
+                    <div class="text-center p-2 rounded ${statusClass}">
+                        <div class="font-bold">${day}</div>
+                        <div class="text-xs">${status}</div>
+                    </div>
+                `;
+            }
+            
+            html += '</div>';
+            
+            // Calculate statistics
+            const totalDays = Object.keys(attendanceData).length;
+            const presentDays = Object.values(attendanceData).filter(status => status === 'حاضر').length;
+            const absentDays = totalDays - presentDays;
+            const attendanceRate = ((presentDays / totalDays) * 100).toFixed(1);
+            
+            html += `
+                <div class="bg-blue-50 p-4 rounded-lg">
+                    <h4 class="font-bold mb-2">إحصائيات الحضور لشهر ${selectedMonth}:</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div class="bg-white p-3 rounded">
+                            <div class="text-2xl font-bold text-blue-600">${totalDays}</div>
+                            <div class="text-sm text-gray-600">إجمالي الأيام</div>
+                        </div>
+                        <div class="bg-white p-3 rounded">
+                            <div class="text-2xl font-bold text-green-600">${presentDays}</div>
+                            <div class="text-sm text-gray-600">أيام الحضور</div>
+                        </div>
+                        <div class="bg-white p-3 rounded">
+                            <div class="text-2xl font-bold text-red-600">${absentDays}</div>
+                            <div class="text-sm text-gray-600">أيام الغياب</div>
+                        </div>
+                        <div class="bg-white p-3 rounded">
+                            <div class="text-2xl font-bold text-orange-600">${attendanceRate}%</div>
+                            <div class="text-sm text-gray-600">نسبة الحضور</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('attendanceTable').innerHTML = html;
+        }
+        
+        function showFees() {
+            const student = studentsData[currentUser];
+            const content = document.getElementById('studentContent');
+            
+            const html = `
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">💰 الرسوم الدراسية</h3>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-blue-50 p-6 rounded-lg text-center">
+                        <div class="text-3xl font-bold text-blue-600 mb-2">${student.fees.total.toLocaleString()}</div>
+                        <div class="text-gray-600">إجمالي الرسوم (ريال)</div>
+                    </div>
+                    <div class="bg-green-50 p-6 rounded-lg text-center">
+                        <div class="text-3xl font-bold text-green-600 mb-2">${student.fees.paid.toLocaleString()}</div>
+                        <div class="text-gray-600">المبلغ المدفوع (ريال)</div>
+                    </div>
+                    <div class="bg-orange-50 p-6 rounded-lg text-center">
+                        <div class="text-3xl font-bold text-orange-600 mb-2">${student.fees.remaining.toLocaleString()}</div>
+                        <div class="text-gray-600">المبلغ المتبقي (ريال)</div>
+                    </div>
+                </div>
+                <div class="mt-6 bg-gray-50 p-4 rounded-lg">
+                    <div class="flex justify-between items-center mb-2">
+                        <span>نسبة السداد:</span>
+                        <span class="font-bold">${((student.fees.paid / student.fees.total) * 100).toFixed(1)}%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="bg-green-500 h-3 rounded-full" style="width: ${(student.fees.paid / student.fees.total) * 100}%"></div>
+                    </div>
+                </div>
+            `;
+            
+            content.innerHTML = html;
+        }
+        
+        function showActivities() {
+            const student = studentsData[currentUser];
+            const content = document.getElementById('studentContent');
+            
+            let html = `
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">🎉 الأنشطة المدرسية</h3>
+                </div>
+            `;
+            
+            if (!student.activities || student.activities.length === 0) {
+                html += `
+                    <div class="text-center py-12">
+                        <div class="text-6xl mb-4">🎉</div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">لا توجد أنشطة حالياً</h4>
+                        <p class="text-gray-600">سيتم إضافة أنشطتك هنا عند المشاركة في الفعاليات المدرسية</p>
+                    </div>
+                `;
+            } else {
+                html += '<div class="grid md:grid-cols-2 gap-6">';
+                
+                student.activities.forEach((activity, index) => {
+                    html += `
+                        <div class="bg-white border border-gray-200 rounded-lg overflow-hidden card-hover">
+                            <div class="h-48 bg-gradient-to-r ${activity.gradient} flex items-center justify-center relative">
+                                <span class="text-6xl">${activity.icon}</span>
+                                ${activity.media && activity.media.length > 0 ? `
+                                    <div class="absolute top-2 right-2 bg-white bg-opacity-90 rounded-full p-2">
+                                        <span class="text-sm font-bold text-blue-600">${activity.media.length}</span>
+                                    </div>
+                                ` : ''}
+                            </div>
+                            <div class="p-4">
+                                <h4 class="font-bold text-lg mb-2">${activity.title}</h4>
+                                <p class="text-gray-600 text-sm mb-3">${activity.description}</p>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs text-gray-500">📅 ${activity.date}</span>
+                                    ${activity.media && activity.media.length > 0 ? `
+                                        <button onclick="viewActivityMedia(${index})" class="text-blue-600 hover:text-blue-800 text-xs font-semibold">
+                                            📎 عرض الملفات (${activity.media.length})
+                                        </button>
+                                    ` : ''}
+                                </div>
+                                <div class="bg-gradient-to-r ${activity.gradient} bg-opacity-10 rounded-lg p-2 text-center">
+                                    <span class="text-sm font-semibold text-gray-700">🏆 مشاركة متميزة</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+            }
+            
+            content.innerHTML = html;
+        }
+        
+        function viewActivityMedia(activityIndex, customStudent = null) {
+            const student = customStudent || studentsData[currentUser];
+            const activity = student.activities[activityIndex];
+            
+            if (!activity.media || activity.media.length === 0) {
+                showCustomAlert('لا توجد ملفات', 'لا توجد ملفات مرفقة مع هذا النشاط');
+                return;
+            }
+            
+            let mediaHtml = `
+                <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                    <div class="bg-white rounded-lg p-6 max-w-4xl mx-4 max-h-96 overflow-y-auto">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-bold text-gray-800">ملفات النشاط: ${activity.title}</h3>
+                            <button onclick="this.closest('.fixed').remove()" class="text-gray-500 hover:text-gray-700 text-xl">×</button>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+            `;
+            
+            activity.media.forEach((file, index) => {
+                const isImage = file.type && file.type.startsWith('image/');
+                const isVideo = file.type && file.type.startsWith('video/');
+                const fileSize = file.size ? (file.size / 1024 / 1024).toFixed(2) + ' MB' : 'غير محدد';
+                
+                mediaHtml += `
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <div class="text-center mb-3">
+                            ${isImage && file.url ? `
+                                <img src="${file.url}" alt="${file.name}" class="w-full h-32 object-cover rounded-lg mb-2 cursor-pointer" onclick="openFullImage('${file.url}', '${file.name}')">
+                            ` : isVideo && file.url ? `
+                                <video controls class="w-full h-32 rounded-lg mb-2">
+                                    <source src="${file.url}" type="${file.type}">
+                                    متصفحك لا يدعم عرض الفيديو
+                                </video>
+                            ` : `
+                                <div class="w-full h-32 bg-gray-200 rounded-lg flex items-center justify-center mb-2">
+                                    <span class="text-4xl">${isImage ? '🖼️' : isVideo ? '🎥' : '📎'}</span>
+                                </div>
+                            `}
+                        </div>
+                        <div class="text-center">
+                            <div class="font-semibold text-gray-800 text-sm mb-1">${file.name}</div>
+                            <div class="text-xs text-gray-600">
+                                ${isImage ? 'صورة' : isVideo ? 'فيديو' : 'ملف'} - ${fileSize}
+                            </div>
+                            ${file.url ? `
+                                <button onclick="downloadFile('${file.url}', '${file.name}')" class="mt-2 text-blue-600 hover:text-blue-800 text-xs font-semibold px-2 py-1 border border-blue-600 rounded">
+                                    تحميل
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            mediaHtml += `
+                        </div>
+                        <div class="mt-4 text-center">
+                            <button onclick="this.closest('.fixed').remove()" class="btn-primary text-white px-4 py-2 rounded-lg">
+                                إغلاق
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', mediaHtml);
+        }
+        
+        function openFullImage(url, name) {
+            const imageModal = `
+                <div class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50" onclick="this.remove()">
+                    <div class="max-w-4xl max-h-full p-4">
+                        <img src="${url}" alt="${name}" class="max-w-full max-h-full object-contain rounded-lg">
+                        <div class="text-center mt-4">
+                            <p class="text-white font-semibold">${name}</p>
+                            <p class="text-gray-300 text-sm">انقر في أي مكان للإغلاق</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', imageModal);
+        }
+        
+        function downloadFile(url, name) {
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = name;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        function previewFiles(input) {
+            const previewContainer = document.getElementById('filePreview');
+            if (!previewContainer) return;
+            
+            previewContainer.innerHTML = '';
+            
+            if (input.files.length > 10) {
+                showCustomAlert('تحذير', 'يمكنك رفع 10 ملفات كحد أقصى');
+                input.value = '';
+                return;
+            }
+            
+            Array.from(input.files).forEach((file, index) => {
+                const isImage = file.type.startsWith('image/');
+                const isVideo = file.type.startsWith('video/');
+                const fileSize = (file.size / 1024 / 1024).toFixed(2);
+                
+                if (fileSize > 50) {
+                    showCustomAlert('تحذير', `حجم الملف "${file.name}" كبير جداً (${fileSize} MB). الحد الأقصى 50 MB`);
+                    return;
+                }
+                
+                const previewDiv = document.createElement('div');
+                previewDiv.className = 'bg-gray-50 rounded-lg p-3 relative';
+                previewDiv.setAttribute('data-file-index', index);
+                
+                // Create remove button
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'absolute top-1 left-1 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs hover:bg-red-600 z-10';
+                removeBtn.innerHTML = '×';
+                removeBtn.onclick = () => removeFileFromPreview(index, input);
+                
+                // Create preview content
+                const previewContent = document.createElement('div');
+                previewContent.className = 'preview-content mb-2';
+                
+                const previewImage = document.createElement('div');
+                previewImage.className = 'w-full h-20 bg-gray-200 rounded flex items-center justify-center';
+                previewImage.innerHTML = `<span class="text-2xl">${isImage ? '🖼️' : isVideo ? '🎥' : '📎'}</span>`;
+                
+                previewContent.appendChild(previewImage);
+                
+                // Create file info
+                const fileInfo = document.createElement('div');
+                fileInfo.className = 'text-center';
+                fileInfo.innerHTML = `
+                    <div class="text-xs font-semibold text-gray-800 truncate" title="${file.name}">${file.name}</div>
+                    <div class="text-xs text-gray-600">${fileSize} MB</div>
+                `;
+                
+                previewDiv.appendChild(removeBtn);
+                previewDiv.appendChild(previewContent);
+                previewDiv.appendChild(fileInfo);
+                
+                if (isImage || isVideo) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        if (isImage) {
+                            previewImage.innerHTML = `<img src="${e.target.result}" alt="${file.name}" class="w-full h-20 object-cover rounded">`;
+                        } else if (isVideo) {
+                            previewImage.innerHTML = `<video class="w-full h-20 object-cover rounded"><source src="${e.target.result}" type="${file.type}"></video>`;
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+                
+                previewContainer.appendChild(previewDiv);
+            });
+        }
+        
+        function removeFileFromPreview(index, inputElement) {
+            if (!inputElement) {
+                inputElement = document.querySelector('input[name="media"]');
+            }
+            if (!inputElement) return;
+            
+            const dt = new DataTransfer();
+            
+            Array.from(inputElement.files).forEach((file, i) => {
+                if (i !== index) {
+                    dt.items.add(file);
+                }
+            });
+            
+            inputElement.files = dt.files;
+            previewFiles(inputElement);
+        }
+        
+        function showNotifications() {
+            const student = studentsData[currentUser];
+            const content = document.getElementById('studentContent');
+            
+            let html = `
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">🔔 الإشعارات</h3>
+                </div>
+                <div class="space-y-4">
+            `;
+            
+            student.notifications.forEach(notification => {
+                const typeColor = notification.type === 'تنبيه' ? 'bg-red-50 border-red-200 text-red-800' : 
+                                 notification.type === 'تهنئة' ? 'bg-green-50 border-green-200 text-green-800' : 
+                                 'bg-blue-50 border-blue-200 text-blue-800';
+                
+                html += `
+                    <div class="border rounded-lg p-4 ${typeColor}">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="font-bold text-sm px-2 py-1 rounded">${notification.type}</span>
+                            <span class="text-xs opacity-75">${notification.date}</span>
+                        </div>
+                        <p class="text-sm">${notification.message}</p>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            content.innerHTML = html;
+        }
+        
+        function showContact() {
+            const content = document.getElementById('studentContent');
+            
+            const html = `
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">📞 التواصل مع المدرسة</h3>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-bold text-gray-800">معلومات التواصل</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3 space-x-reverse">
+                                <span class="text-2xl">📞</span>
+                                <div>
+                                    <div class="font-semibold">الهاتف الأرضي</div>
+                                    <div class="text-gray-600">04420927</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3 space-x-reverse">
+                                <span class="text-2xl">📱</span>
+                                <div>
+                                    <div class="font-semibold">الهواتف المحمولة</div>
+                                    <div class="text-gray-600">779492227 - 714442137</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3 space-x-reverse">
+                                <span class="text-2xl">📧</span>
+                                <div>
+                                    <div class="font-semibold">البريد الإلكتروني</div>
+                                    <div class="text-gray-600">alhimmaschools@</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3 space-x-reverse">
+                                <span class="text-2xl">📍</span>
+                                <div>
+                                    <div class="font-semibold">العنوان</div>
+                                    <div class="text-gray-600">اليمن - إب - المشنة - دار القدسي</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-bold text-gray-800">تابعونا على</h4>
+                        <div class="space-y-3">
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-3 space-x-reverse p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
+                                <span class="text-2xl">📘</span>
+                                <div>
+                                    <div class="font-semibold text-blue-800">Facebook</div>
+                                    <div class="text-blue-600 text-sm">صفحة المدرسة الرسمية</div>
+                                </div>
+                            </a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-3 space-x-reverse p-3 bg-pink-50 rounded-lg hover:bg-pink-100 transition-colors">
+                                <span class="text-2xl">📷</span>
+                                <div>
+                                    <div class="font-semibold text-pink-800">Instagram</div>
+                                    <div class="text-pink-600 text-sm">صور وأنشطة المدرسة</div>
+                                </div>
+                            </a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-3 space-x-reverse p-3 bg-green-50 rounded-lg hover:bg-green-100 transition-colors">
+                                <span class="text-2xl">📱</span>
+                                <div>
+                                    <div class="font-semibold text-green-800">WhatsApp</div>
+                                    <div class="text-green-600 text-sm">للتواصل المباشر</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            content.innerHTML = html;
+        }
+        
+        // Admin dashboard functions
+        function showStudentManagement() {
+            const content = document.getElementById('adminContent');
+            
+            let html = `
+                <div class="mb-6 flex justify-between items-center">
+                    <h3 class="text-2xl font-bold text-gray-800">👥 إدارة الطلاب</h3>
+                    <div class="space-x-2 space-x-reverse">
+                        <button onclick="showAddStudentForm()" class="btn-primary text-white px-4 py-2 rounded-lg">
+                            إضافة طالب جديد
+                        </button>
+                        <button onclick="showChangePasswordForm()" class="btn-orange text-white px-4 py-2 rounded-lg">
+                            تغيير كلمة المرور
+                        </button>
+                    </div>
+                </div>
+                <div id="studentFormContainer"></div>
+                <div class="table-container">
+                    <table class="w-full border-collapse border border-gray-300">
+                        <thead>
+                            <tr class="bg-gray-50">
+                                <th class="border border-gray-300 px-4 py-3 text-right">الاسم</th>
+                                <th class="border border-gray-300 px-4 py-3 text-center">الصف</th>
+                                <th class="border border-gray-300 px-4 py-3 text-center">رقم الطالب</th>
+                                <th class="border border-gray-300 px-4 py-3 text-center">اسم المستخدم</th>
+                                <th class="border border-gray-300 px-4 py-3 text-center">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            Object.keys(studentsData).forEach(studentId => {
+                const student = studentsData[studentId];
+                html += `
+                    <tr class="hover:bg-gray-50">
+                        <td class="border border-gray-300 px-4 py-3">${student.name}</td>
+                        <td class="border border-gray-300 px-4 py-3 text-center">${student.grade}</td>
+                        <td class="border border-gray-300 px-4 py-3 text-center">${student.id}</td>
+                        <td class="border border-gray-300 px-4 py-3 text-center">${student.username}</td>
+                        <td class="border border-gray-300 px-4 py-3 text-center">
+                            <button onclick="editStudent('${studentId}')" class="text-blue-600 hover:text-blue-800 mx-1">تعديل</button>
+                            <button onclick="confirmDeleteStudent('${studentId}')" class="text-red-600 hover:text-red-800 mx-1">حذف</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            content.innerHTML = html;
+        }
+        
+        function showAddStudentForm() {
+            const container = document.getElementById('studentFormContainer');
+            const html = `
+                <div class="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+                    <h4 class="text-lg font-bold mb-4">إضافة طالب جديد</h4>
+                    <form onsubmit="addStudent(event)">
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">الاسم الكامل</label>
+                                <input type="text" name="name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">الصف الدراسي</label>
+                                <select name="grade" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="">اختر الصف</option>
+                                    <option value="الصف الأول الأساسي">الصف الأول الأساسي</option>
+                                    <option value="الصف الثاني الأساسي">الصف الثاني الأساسي</option>
+                                    <option value="الصف الثالث الأساسي">الصف الثالث الأساسي</option>
+                                    <option value="الصف الرابع الأساسي">الصف الرابع الأساسي</option>
+                                    <option value="الصف الخامس الأساسي">الصف الخامس الأساسي</option>
+                                    <option value="الصف السادس الأساسي">الصف السادس الأساسي</option>
+                                    <option value="الصف السابع الأساسي">الصف السابع الأساسي</option>
+                                    <option value="الصف الثامن الأساسي">الصف الثامن الأساسي</option>
+                                    <option value="الصف التاسع الأساسي">الصف التاسع الأساسي</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">اسم المستخدم</label>
+                                <input type="text" name="username" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">كلمة المرور</label>
+                                <input type="password" name="password" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">إجمالي الرسوم</label>
+                                <input type="number" name="totalFees" value="500000" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button type="submit" class="btn-primary text-white px-6 py-2 rounded-lg">إضافة الطالب</button>
+                            <button type="button" onclick="hideStudentForm()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg">إلغاء</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+        
+        function hideStudentForm() {
+            document.getElementById('studentFormContainer').innerHTML = '';
+        }
+        
+        function addStudent(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const studentId = 'student' + (Object.keys(studentsData).length + 1);
+            const studentNumber = '2024' + String(Object.keys(studentsData).length + 1).padStart(3, '0');
+            
+            studentsData[studentId] = {
+                username: formData.get('username'),
+                password: formData.get('password'),
+                name: formData.get('name'),
+                grade: formData.get('grade'),
+                id: studentNumber,
+                grades: {
+                    'نوفمبر': { 'القرآن': 0, 'الإسلامية': 0, 'اللغة العربية': 0, 'اللغة الإنجليزية': 0, 'الرياضيات': 0, 'العلوم': 0, 'الاجتماعيات': 0, 'الحاسوب': 0 },
+                    'ديسمبر': { 'القرآن': 0, 'الإسلامية': 0, 'اللغة العربية': 0, 'اللغة الإنجليزية': 0, 'الرياضيات': 0, 'العلوم': 0, 'الاجتماعيات': 0, 'الحاسوب': 0 },
+                    'يناير': { 'القرآن': 0, 'الإسلامية': 0, 'اللغة العربية': 0, 'اللغة الإنجليزية': 0, 'الرياضيات': 0, 'العلوم': 0, 'الاجتماعيات': 0, 'الحاسوب': 0 }
+                },
+                attendance: generateAttendanceData(),
+                fees: { 
+                    total: parseInt(formData.get('totalFees')), 
+                    paid: 0, 
+                    remaining: parseInt(formData.get('totalFees')) 
+                },
+                notifications: [],
+                activities: []
+            };
+            
+            showCustomAlert('تم الإضافة', 'تم إضافة الطالب بنجاح');
+            hideStudentForm();
+            showStudentManagement();
+        }
+        
+        function editStudent(studentId) {
+            const student = studentsData[studentId];
+            const container = document.getElementById('studentFormContainer');
+            const html = `
+                <div class="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+                    <h4 class="text-lg font-bold mb-4">تعديل بيانات الطالب</h4>
+                    <form onsubmit="updateStudent(event, '${studentId}')">
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">الاسم الكامل</label>
+                                <input type="text" name="name" value="${student.name}" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">الصف الدراسي</label>
+                                <select name="grade" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="الصف الأول الأساسي" ${student.grade === 'الصف الأول الأساسي' ? 'selected' : ''}>الصف الأول الأساسي</option>
+                                    <option value="الصف الثاني الأساسي" ${student.grade === 'الصف الثاني الأساسي' ? 'selected' : ''}>الصف الثاني الأساسي</option>
+                                    <option value="الصف الثالث الأساسي" ${student.grade === 'الصف الثالث الأساسي' ? 'selected' : ''}>الصف الثالث الأساسي</option>
+                                    <option value="الصف الرابع الأساسي" ${student.grade === 'الصف الرابع الأساسي' ? 'selected' : ''}>الصف الرابع الأساسي</option>
+                                    <option value="الصف الخامس الأساسي" ${student.grade === 'الصف الخامس الأساسي' ? 'selected' : ''}>الصف الخامس الأساسي</option>
+                                    <option value="الصف السادس الأساسي" ${student.grade === 'الصف السادس الأساسي' ? 'selected' : ''}>الصف السادس الأساسي</option>
+                                    <option value="الصف السابع الأساسي" ${student.grade === 'الصف السابع الأساسي' ? 'selected' : ''}>الصف السابع الأساسي</option>
+                                    <option value="الصف الثامن الأساسي" ${student.grade === 'الصف الثامن الأساسي' ? 'selected' : ''}>الصف الثامن الأساسي</option>
+                                    <option value="الصف التاسع الأساسي" ${student.grade === 'الصف التاسع الأساسي' ? 'selected' : ''}>الصف التاسع الأساسي</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">اسم المستخدم</label>
+                                <input type="text" name="username" value="${student.username}" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">كلمة المرور الجديدة (اتركها فارغة للاحتفاظ بالحالية)</label>
+                                <input type="password" name="password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button type="submit" class="btn-primary text-white px-6 py-2 rounded-lg">حفظ التغييرات</button>
+                            <button type="button" onclick="hideStudentForm()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg">إلغاء</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+        
+        function updateStudent(event, studentId) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            
+            studentsData[studentId].name = formData.get('name');
+            studentsData[studentId].grade = formData.get('grade');
+            studentsData[studentId].username = formData.get('username');
+            
+            if (formData.get('password')) {
+                studentsData[studentId].password = formData.get('password');
+            }
+            
+            showCustomAlert('تم التحديث', 'تم تحديث بيانات الطالب بنجاح');
+            hideStudentForm();
+            showStudentManagement();
+        }
+        
+        function confirmDeleteStudent(studentId) {
+            const student = studentsData[studentId];
+            showConfirmDialog(
+                'تأكيد الحذف',
+                `هل أنت متأكد من حذف الطالب "${student.name}"؟ هذا الإجراء لا يمكن التراجع عنه.`,
+                () => deleteStudent(studentId)
+            );
+        }
+        
+        function deleteStudent(studentId) {
+            delete studentsData[studentId];
+            showCustomAlert('تم الحذف', 'تم حذف الطالب بنجاح');
+            showStudentManagement();
+        }
+        
+        function showChangePasswordForm() {
+            const container = document.getElementById('studentFormContainer');
+            const html = `
+                <div class="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+                    <h4 class="text-lg font-bold mb-4">تغيير كلمة مرور الإدارة</h4>
+                    <form onsubmit="changeAdminPassword(event)">
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">كلمة المرور الحالية</label>
+                                <input type="password" name="currentPassword" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">كلمة المرور الجديدة</label>
+                                <input type="password" name="newPassword" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button type="submit" class="btn-orange text-white px-6 py-2 rounded-lg">تغيير كلمة المرور</button>
+                            <button type="button" onclick="hideStudentForm()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg">إلغاء</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+        
+        function changeAdminPassword(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const currentPassword = formData.get('currentPassword');
+            const newPassword = formData.get('newPassword');
+            
+            if (currentPassword !== adminCredentials.password) {
+                showCustomAlert('خطأ', 'كلمة المرور الحالية غير صحيحة');
+                return;
+            }
+            
+            adminCredentials.password = newPassword;
+            showCustomAlert('تم التغيير', 'تم تغيير كلمة مرور الإدارة بنجاح');
+            hideStudentForm();
+        }
+        
+        function showGradeManagement() {
+            const content = document.getElementById('adminContent');
+            
+            let html = `
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">📊 إدارة العلامات</h3>
+                    <div class="mb-4">
+                        <select id="gradeStudentSelect" onchange="loadStudentGrades()" class="px-4 py-2 border border-gray-300 rounded-lg ml-4">
+                            <option value="">اختر الطالب</option>
+            `;
+            
+            Object.keys(studentsData).forEach(studentId => {
+                const student = studentsData[studentId];
+                html += `<option value="${studentId}">${student.name}</option>`;
+            });
+            
+            html += `
+                        </select>
+                        <select id="gradeMonthSelect" onchange="loadStudentGrades()" class="px-4 py-2 border border-gray-300 rounded-lg">
+                            <option value="نوفمبر">نوفمبر</option>
+                            <option value="ديسمبر">ديسمبر</option>
+                            <option value="يناير">يناير</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="gradeEditForm"></div>
+            `;
+            
+            content.innerHTML = html;
+        }
+        
+        function loadStudentGrades() {
+            const studentId = document.getElementById('gradeStudentSelect').value;
+            const month = document.getElementById('gradeMonthSelect').value;
+            const formContainer = document.getElementById('gradeEditForm');
+            
+            if (!studentId) {
+                formContainer.innerHTML = '<p class="text-gray-500 text-center py-8">يرجى اختيار الطالب أولاً</p>';
+                return;
+            }
+            
+            const student = studentsData[studentId];
+            const subjects = ['القرآن', 'الإسلامية', 'اللغة العربية', 'اللغة الإنجليزية', 'الرياضيات', 'العلوم', 'الاجتماعيات', 'الحاسوب'];
+            
+            let html = `
+                <form onsubmit="saveGrades(event, '${studentId}', '${month}')" class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-bold mb-4">تعديل درجات ${student.name} - ${month}</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+            `;
+            
+            subjects.forEach(subject => {
+                const currentGrade = student.grades[month][subject] || '';
+                html += `
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">${subject}</label>
+                        <input type="number" name="${subject}" value="${currentGrade}" min="0" max="100" 
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                `;
+            });
+            
+            html += `
+                    </div>
+                    <div class="mt-6">
+                        <button type="submit" class="btn-primary text-white px-6 py-2 rounded-lg ml-2">حفظ التغييرات</button>
+                        <button type="button" onclick="loadStudentGrades()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg">إلغاء</button>
+                    </div>
+                </form>
+            `;
+            
+            formContainer.innerHTML = html;
+        }
+        
+        function saveGrades(event, studentId, month) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const subjects = ['القرآن', 'الإسلامية', 'اللغة العربية', 'اللغة الإنجليزية', 'الرياضيات', 'العلوم', 'الاجتماعيات', 'الحاسوب'];
+            
+            subjects.forEach(subject => {
+                const grade = formData.get(subject);
+                if (grade !== '') {
+                    studentsData[studentId].grades[month][subject] = parseInt(grade);
+                }
+            });
+            
+            showCustomAlert('تم الحفظ', 'تم حفظ الدرجات بنجاح');
+        }
+        
+        function showAttendanceManagement() {
+            const content = document.getElementById('adminContent');
+            
+            let html = `
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">📅 إدارة الحضور والغياب</h3>
+                    <div class="grid md:grid-cols-3 gap-4 mb-4">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">اختر الطالب</label>
+                            <select id="attendanceStudentSelect" onchange="loadAttendanceManagement()" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">اختر الطالب</option>
+            `;
+            
+            Object.keys(studentsData).forEach(studentId => {
+                const student = studentsData[studentId];
+                html += `<option value="${studentId}">${student.name}</option>`;
+            });
+            
+            html += `
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">الشهر</label>
+                            <select id="attendanceMonthSelect" onchange="loadAttendanceManagement()" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="نوفمبر">نوفمبر</option>
+                                <option value="ديسمبر">ديسمبر</option>
+                                <option value="يناير">يناير</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">اليوم</label>
+                            <select id="attendanceDaySelect" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            `;
+            
+            for (let day = 1; day <= 30; day++) {
+                html += `<option value="${day}">${day}</option>`;
+            }
+            
+            html += `
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2 space-x-reverse mb-4">
+                        <button onclick="markAttendance('حاضر')" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg">تسجيل حضور</button>
+                        <button onclick="markAttendance('غائب')" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg">تسجيل غياب</button>
+                        <button onclick="markAttendance('مبرر')" class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg">غياب مبرر</button>
+                    </div>
+                </div>
+                <div id="attendanceManagementContent"></div>
+            `;
+            
+            content.innerHTML = html;
+        }
+        
+        function loadAttendanceManagement() {
+            const studentId = document.getElementById('attendanceStudentSelect').value;
+            const month = document.getElementById('attendanceMonthSelect').value;
+            const contentDiv = document.getElementById('attendanceManagementContent');
+            
+            if (!studentId) {
+                contentDiv.innerHTML = '<p class="text-gray-500 text-center py-8">يرجى اختيار الطالب أولاً</p>';
+                return;
+            }
+            
+            const student = studentsData[studentId];
+            const attendanceData = student.attendance[month];
+            
+            let html = `
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-bold mb-4">سجل حضور ${student.name} - ${month}</h4>
+                    <div class="grid grid-cols-7 gap-2 mb-4">
+                        <div class="text-center font-bold p-2 bg-gray-100 rounded">الأحد</div>
+                        <div class="text-center font-bold p-2 bg-gray-100 rounded">الاثنين</div>
+                        <div class="text-center font-bold p-2 bg-gray-100 rounded">الثلاثاء</div>
+                        <div class="text-center font-bold p-2 bg-gray-100 rounded">الأربعاء</div>
+                        <div class="text-center font-bold p-2 bg-gray-100 rounded">الخميس</div>
+                        <div class="text-center font-bold p-2 bg-gray-100 rounded">الجمعة</div>
+                        <div class="text-center font-bold p-2 bg-gray-100 rounded">السبت</div>
+            `;
+            
+            for (let day = 1; day <= 30; day++) {
+                const status = attendanceData[day];
+                let statusClass = 'bg-gray-100 text-gray-800';
+                if (status === 'حاضر') statusClass = 'bg-green-100 text-green-800';
+                else if (status === 'غائب') statusClass = 'bg-red-100 text-red-800';
+                else if (status === 'مبرر') statusClass = 'bg-yellow-100 text-yellow-800';
+                
+                html += `
+                    <div class="text-center p-2 rounded cursor-pointer hover:opacity-75 ${statusClass}" onclick="selectDay(${day})">
+                        <div class="font-bold">${day}</div>
+                        <div class="text-xs">${status}</div>
+                    </div>
+                `;
+            }
+            
+            html += '</div>';
+            
+            // Calculate statistics
+            const totalDays = Object.keys(attendanceData).length;
+            const presentDays = Object.values(attendanceData).filter(status => status === 'حاضر').length;
+            const absentDays = Object.values(attendanceData).filter(status => status === 'غائب').length;
+            const excusedDays = Object.values(attendanceData).filter(status => status === 'مبرر').length;
+            const attendanceRate = ((presentDays / totalDays) * 100).toFixed(1);
+            
+            html += `
+                <div class="bg-blue-50 p-4 rounded-lg mt-4">
+                    <h5 class="font-bold mb-2">إحصائيات الحضور لشهر ${month}:</h5>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
+                        <div class="bg-white p-3 rounded">
+                            <div class="text-2xl font-bold text-blue-600">${totalDays}</div>
+                            <div class="text-sm text-gray-600">إجمالي الأيام</div>
+                        </div>
+                        <div class="bg-white p-3 rounded">
+                            <div class="text-2xl font-bold text-green-600">${presentDays}</div>
+                            <div class="text-sm text-gray-600">أيام الحضور</div>
+                        </div>
+                        <div class="bg-white p-3 rounded">
+                            <div class="text-2xl font-bold text-red-600">${absentDays}</div>
+                            <div class="text-sm text-gray-600">أيام الغياب</div>
+                        </div>
+                        <div class="bg-white p-3 rounded">
+                            <div class="text-2xl font-bold text-yellow-600">${excusedDays}</div>
+                            <div class="text-sm text-gray-600">غياب مبرر</div>
+                        </div>
+                        <div class="bg-white p-3 rounded">
+                            <div class="text-2xl font-bold text-orange-600">${attendanceRate}%</div>
+                            <div class="text-sm text-gray-600">نسبة الحضور</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            contentDiv.innerHTML = html;
+        }
+        
+        function selectDay(day) {
+            document.getElementById('attendanceDaySelect').value = day;
+        }
+        
+        function markAttendance(status) {
+            const studentId = document.getElementById('attendanceStudentSelect').value;
+            const month = document.getElementById('attendanceMonthSelect').value;
+            const day = document.getElementById('attendanceDaySelect').value;
+            
+            if (!studentId) {
+                showCustomAlert('خطأ', 'يرجى اختيار الطالب أولاً');
+                return;
+            }
+            
+            studentsData[studentId].attendance[month][day] = status;
+            showCustomAlert('تم التحديث', `تم تسجيل ${status} للطالب في اليوم ${day}`);
+            loadAttendanceManagement();
+        }
+        
+        function showFeesManagement() {
+            const content = document.getElementById('adminContent');
+            
+            let html = `
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">💰 إدارة الرسوم الدراسية</h3>
+                    <div class="mb-4">
+                        <select id="feesStudentSelect" onchange="loadStudentFees()" class="px-4 py-2 border border-gray-300 rounded-lg">
+                            <option value="">اختر الطالب</option>
+            `;
+            
+            Object.keys(studentsData).forEach(studentId => {
+                const student = studentsData[studentId];
+                html += `<option value="${studentId}">${student.name}</option>`;
+            });
+            
+            html += `
+                        </select>
+                    </div>
+                </div>
+                <div id="feesEditForm"></div>
+            `;
+            
+            content.innerHTML = html;
+        }
+        
+        function loadStudentFees() {
+            const studentId = document.getElementById('feesStudentSelect').value;
+            const formContainer = document.getElementById('feesEditForm');
+            
+            if (!studentId) {
+                formContainer.innerHTML = '<p class="text-gray-500 text-center py-8">يرجى اختيار الطالب أولاً</p>';
+                return;
+            }
+            
+            const student = studentsData[studentId];
+            
+            const html = `
+                <form onsubmit="saveFees(event, '${studentId}')" class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-bold mb-4">تعديل رسوم ${student.name}</h4>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">إجمالي الرسوم</label>
+                            <input type="number" name="total" value="${student.fees.total}" 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">المبلغ المدفوع</label>
+                            <input type="number" name="paid" value="${student.fees.paid}" 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">المبلغ المتبقي</label>
+                            <input type="number" name="remaining" value="${student.fees.remaining}" readonly
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100">
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <button type="submit" class="btn-primary text-white px-6 py-2 rounded-lg ml-2">حفظ التغييرات</button>
+                        <button type="button" onclick="calculateRemaining()" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg">حساب المتبقي</button>
+                    </div>
+                </form>
+            `;
+            
+            formContainer.innerHTML = html;
+        }
+        
+        function calculateRemaining() {
+            const totalInput = document.querySelector('input[name="total"]');
+            const paidInput = document.querySelector('input[name="paid"]');
+            const remainingInput = document.querySelector('input[name="remaining"]');
+            
+            const total = parseFloat(totalInput.value) || 0;
+            const paid = parseFloat(paidInput.value) || 0;
+            const remaining = total - paid;
+            
+            remainingInput.value = remaining;
+        }
+        
+        function saveFees(event, studentId) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            
+            studentsData[studentId].fees = {
+                total: parseInt(formData.get('total')),
+                paid: parseInt(formData.get('paid')),
+                remaining: parseInt(formData.get('remaining'))
+            };
+            
+            showCustomAlert('تم الحفظ', 'تم حفظ بيانات الرسوم بنجاح');
+        }
+        
+        // Activity Management Functions - FIXED VERSION
+        function showActivityManagement() {
+            const content = document.getElementById('adminContent');
+            
+            let html = `
+                <div class="mb-6 flex justify-between items-center">
+                    <h3 class="text-2xl font-bold text-gray-800">🎉 إدارة الأنشطة</h3>
+                    <button onclick="showAddActivityForm()" class="btn-primary text-white px-4 py-2 rounded-lg">
+                        إضافة نشاط جديد
+                    </button>
+                </div>
+                <div id="activityFormContainer"></div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="activitiesGrid">
+            `;
+            
+            // Display existing activities
+            const allActivities = [];
+            Object.keys(studentsData).forEach(studentId => {
+                const student = studentsData[studentId];
+                if (student.activities && student.activities.length > 0) {
+                    student.activities.forEach((activity, index) => {
+                        allActivities.push({
+                            ...activity,
+                            studentId,
+                            studentName: student.name,
+                            activityIndex: index
+                        });
+                    });
+                }
+            });
+            
+            // Sort activities by date (newest first)
+            allActivities.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            if (allActivities.length === 0) {
+                html += `
+                    <div class="col-span-full text-center py-12">
+                        <div class="text-6xl mb-4">🎉</div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">لا توجد أنشطة حالياً</h4>
+                        <p class="text-gray-600">ابدأ بإضافة نشاط جديد</p>
+                    </div>
+                `;
+            } else {
+                allActivities.forEach(activity => {
+                    const mediaCount = activity.media && activity.media.length > 0 ? activity.media.length : 0;
+                    html += `
+                        <div class="bg-white border border-gray-200 rounded-lg overflow-hidden card-hover">
+                            <div class="h-48 bg-gradient-to-r ${activity.gradient} flex items-center justify-center relative">
+                                <span class="text-6xl">${activity.icon}</span>
+                                ${mediaCount > 0 ? `
+                                    <div class="absolute top-2 right-2 bg-white bg-opacity-90 rounded-full px-2 py-1">
+                                        <span class="text-xs font-bold text-blue-600">📎 ${mediaCount}</span>
+                                    </div>
+                                ` : ''}
+                            </div>
+                            <div class="p-4">
+                                <h4 class="font-bold text-lg mb-2">${activity.title}</h4>
+                                <p class="text-gray-600 text-sm mb-2">${activity.description}</p>
+                                <p class="text-blue-600 text-sm mb-2">الطالب: ${activity.studentName}</p>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs text-gray-500">📅 ${activity.date}</span>
+                                    ${mediaCount > 0 ? `
+                                        <button onclick="viewActivityMediaAdmin('${activity.studentId}', ${activity.activityIndex})" class="text-green-600 hover:text-green-800 text-xs font-semibold">
+                                            عرض الملفات
+                                        </button>
+                                    ` : ''}
+                                </div>
+                                <div class="mt-3 flex space-x-2 space-x-reverse">
+                                    <button onclick="editActivity('${activity.studentId}', ${activity.activityIndex})" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm">
+                                        تعديل
+                                    </button>
+                                    <button onclick="confirmDeleteActivity('${activity.studentId}', ${activity.activityIndex})" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm">
+                                        حذف
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            
+            html += '</div>';
+            content.innerHTML = html;
+        }
+        
+        function showAddActivityForm() {
+            const container = document.getElementById('activityFormContainer');
+            
+            // Set default date to today
+            const today = new Date().toISOString().split('T')[0];
+            
+            const html = `
+                <div class="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+                    <h4 class="text-lg font-bold mb-4">إضافة نشاط جديد</h4>
+                    <form onsubmit="addActivity(event)">
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">عنوان النشاط</label>
+                                <input type="text" name="title" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">الطالب المشارك</label>
+                                <select name="studentId" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="">اختر الطالب</option>
+                                    <option value="all">جميع الطلاب</option>
+            `;
+            
+            Object.keys(studentsData).forEach(studentId => {
+                const student = studentsData[studentId];
+                html += `<option value="${studentId}">${student.name}</option>`;
+            });
+            
+            html += `
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">أيقونة النشاط</label>
+                                <select name="icon" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="🏆">🏆 مسابقة</option>
+                                    <option value="🎨">🎨 فنون</option>
+                                    <option value="📚">📚 قراءة</option>
+                                    <option value="⚽">⚽ رياضة</option>
+                                    <option value="🎭">🎭 مسرح</option>
+                                    <option value="🔬">🔬 علوم</option>
+                                    <option value="🎵">🎵 موسيقى</option>
+                                    <option value="💻">💻 تقنية</option>
+                                    <option value="🌱">🌱 بيئة</option>
+                                    <option value="🎪">🎪 ترفيه</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">لون الخلفية</label>
+                                <select name="gradient" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="from-blue-400 to-purple-500">أزرق إلى بنفسجي</option>
+                                    <option value="from-green-400 to-blue-500">أخضر إلى أزرق</option>
+                                    <option value="from-yellow-400 to-orange-500">أصفر إلى برتقالي</option>
+                                    <option value="from-red-400 to-pink-500">أحمر إلى وردي</option>
+                                    <option value="from-purple-400 to-indigo-500">بنفسجي إلى نيلي</option>
+                                    <option value="from-teal-400 to-cyan-500">تركوازي إلى سماوي</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 font-semibold mb-2">وصف النشاط</label>
+                            <textarea name="description" rows="3" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 font-semibold mb-2">تاريخ النشاط</label>
+                            <input type="date" name="date" value="${today}" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 font-semibold mb-2">رفع صور أو فيديوهات (اختياري)</label>
+                            <input type="file" name="media" multiple accept="image/*,video/*" onchange="previewFiles(this)" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <p class="text-sm text-gray-500 mt-1">يمكنك رفع عدة ملفات (صور أو فيديوهات) - الحد الأقصى 10 ملفات</p>
+                            <div id="filePreview" class="mt-3 grid grid-cols-2 md:grid-cols-3 gap-3"></div>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button type="submit" class="btn-primary text-white px-6 py-2 rounded-lg">إضافة النشاط</button>
+                            <button type="button" onclick="hideActivityForm()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg">إلغاء</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+        
+        function hideActivityForm() {
+            const container = document.getElementById('activityFormContainer');
+            if (container) {
+                container.innerHTML = '';
+            }
+        }
+        
+        function addActivity(event) {
+            event.preventDefault();
+            
+            try {
+                const formData = new FormData(event.target);
+                const studentId = formData.get('studentId');
+                
+                // Validate required fields
+                if (!formData.get('title') || !formData.get('description') || !studentId) {
+                    showCustomAlert('خطأ', 'يرجى ملء جميع الحقول المطلوبة');
+                    return;
+                }
+                
+                const activity = {
+                    title: formData.get('title'),
+                    description: formData.get('description'),
+                    icon: formData.get('icon'),
+                    gradient: formData.get('gradient'),
+                    date: formData.get('date'),
+                    media: []
+                };
+                
+                // Handle file uploads
+                const fileInput = event.target.querySelector('input[name="media"]');
+                const files = fileInput ? fileInput.files : [];
+                const totalFiles = files.length;
+                
+                if (totalFiles > 0) {
+                    if (totalFiles > 10) {
+                        showCustomAlert('تحذير', 'يمكنك رفع 10 ملفات كحد أقصى');
+                        return;
+                    }
+                    
+                    // Show loading message
+                    showLoadingDialog('جاري معالجة الملفات...', 'يرجى الانتظار...');
+                    
+                    let filesProcessed = 0;
+                    
+                    function updateProgress() {
+                        const progress = (filesProcessed / totalFiles) * 100;
+                        updateLoadingProgress(progress);
+                        
+                        if (filesProcessed === totalFiles) {
+                            setTimeout(() => {
+                                hideLoadingDialog();
+                                completeActivityCreation(activity, studentId);
+                            }, 500);
+                        }
+                    }
+                    
+                    Array.from(files).forEach((file, index) => {
+                        // Check file size (50MB limit)
+                        const fileSize = file.size / 1024 / 1024;
+                        if (fileSize > 50) {
+                            console.warn(`File too large: ${file.name} (${fileSize.toFixed(2)} MB)`);
+                            filesProcessed++;
+                            updateProgress();
+                            return;
+                        }
+                        
+                        const mediaItem = {
+                            name: file.name,
+                            type: file.type,
+                            size: file.size,
+                            url: null
+                        };
+                        
+                        if (file.type.startsWith('image/') || file.type.startsWith('video/')) {
+                            const reader = new FileReader();
+                            
+                            reader.onload = function(e) {
+                                mediaItem.url = e.target.result;
+                                activity.media.push(mediaItem);
+                                filesProcessed++;
+                                updateProgress();
+                            };
+                            
+                            reader.onerror = function() {
+                                console.error('Error reading file:', file.name);
+                                filesProcessed++;
+                                updateProgress();
+                            };
+                            
+                            reader.readAsDataURL(file);
+                        } else {
+                            // For non-image/video files, just add without reading
+                            activity.media.push(mediaItem);
+                            filesProcessed++;
+                            updateProgress();
+                        }
+                    });
+                } else {
+                    // No files to process, create activity immediately
+                    completeActivityCreation(activity, studentId);
+                }
+            } catch (error) {
+                console.error('Error in addActivity:', error);
+                showCustomAlert('خطأ', 'حدث خطأ أثناء إضافة النشاط. يرجى المحاولة مرة أخرى.');
+            }
+        }
+        
+        function completeActivityCreation(activity, studentId) {
+            try {
+                if (studentId === 'all') {
+                    let studentsCount = 0;
+                    Object.keys(studentsData).forEach(id => {
+                        if (!studentsData[id].activities) {
+                            studentsData[id].activities = [];
+                        }
+                        // Create a deep copy of the activity for each student
+                        const activityCopy = {
+                            title: activity.title,
+                            description: activity.description,
+                            icon: activity.icon,
+                            gradient: activity.gradient,
+                            date: activity.date,
+                            media: activity.media.map(media => ({...media}))
+                        };
+                        studentsData[id].activities.unshift(activityCopy);
+                        studentsCount++;
+                    });
+                    
+                    const mediaText = activity.media.length > 0 ? ` مع ${activity.media.length} ملف مرفق` : '';
+                    showCustomAlert('تم الإضافة بنجاح', `تم إضافة النشاط "${activity.title}" لجميع الطلاب (${studentsCount} طالب)${mediaText}`);
+                } else {
+                    if (!studentsData[studentId]) {
+                        showCustomAlert('خطأ', 'الطالب المحدد غير موجود');
+                        return;
+                    }
+                    
+                    if (!studentsData[studentId].activities) {
+                        studentsData[studentId].activities = [];
+                    }
+                    
+                    // Add activity to the beginning of the array (most recent first)
+                    studentsData[studentId].activities.unshift(activity);
+                    const studentName = studentsData[studentId].name;
+                    const mediaText = activity.media.length > 0 ? ` مع ${activity.media.length} ملف مرفق` : '';
+                    showCustomAlert('تم الإضافة بنجاح', `تم إضافة النشاط "${activity.title}" للطالب ${studentName}${mediaText}`);
+                }
+                
+                hideActivityForm();
+                showActivityManagement();
+            } catch (error) {
+                console.error('Error creating activity:', error);
+                showCustomAlert('خطأ', 'حدث خطأ أثناء إضافة النشاط. يرجى المحاولة مرة أخرى.');
+            }
+        }
+        
+        function editActivity(studentId, activityIndex) {
+            try {
+                if (!studentsData[studentId] || !studentsData[studentId].activities || !studentsData[studentId].activities[activityIndex]) {
+                    showCustomAlert('خطأ', 'لم يتم العثور على النشاط المحدد');
+                    return;
+                }
+                
+                const activity = studentsData[studentId].activities[activityIndex];
+                const container = document.getElementById('activityFormContainer');
+                
+                const html = `
+                    <div class="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+                        <h4 class="text-lg font-bold mb-4">تعديل النشاط</h4>
+                        <form onsubmit="updateActivity(event, '${studentId}', ${activityIndex})">
+                            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2">عنوان النشاط</label>
+                                    <input type="text" name="title" value="${activity.title}" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2">أيقونة النشاط</label>
+                                    <select name="icon" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option value="🏆" ${activity.icon === '🏆' ? 'selected' : ''}>🏆 مسابقة</option>
+                                        <option value="🎨" ${activity.icon === '🎨' ? 'selected' : ''}>🎨 فنون</option>
+                                        <option value="📚" ${activity.icon === '📚' ? 'selected' : ''}>📚 قراءة</option>
+                                        <option value="⚽" ${activity.icon === '⚽' ? 'selected' : ''}>⚽ رياضة</option>
+                                        <option value="🎭" ${activity.icon === '🎭' ? 'selected' : ''}>🎭 مسرح</option>
+                                        <option value="🔬" ${activity.icon === '🔬' ? 'selected' : ''}>🔬 علوم</option>
+                                        <option value="🎵" ${activity.icon === '🎵' ? 'selected' : ''}>🎵 موسيقى</option>
+                                        <option value="💻" ${activity.icon === '💻' ? 'selected' : ''}>💻 تقنية</option>
+                                        <option value="🌱" ${activity.icon === '🌱' ? 'selected' : ''}>🌱 بيئة</option>
+                                        <option value="🎪" ${activity.icon === '🎪' ? 'selected' : ''}>🎪 ترفيه</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2">لون الخلفية</label>
+                                    <select name="gradient" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option value="from-blue-400 to-purple-500" ${activity.gradient === 'from-blue-400 to-purple-500' ? 'selected' : ''}>أزرق إلى بنفسجي</option>
+                                        <option value="from-green-400 to-blue-500" ${activity.gradient === 'from-green-400 to-blue-500' ? 'selected' : ''}>أخضر إلى أزرق</option>
+                                        <option value="from-yellow-400 to-orange-500" ${activity.gradient === 'from-yellow-400 to-orange-500' ? 'selected' : ''}>أصفر إلى برتقالي</option>
+                                        <option value="from-red-400 to-pink-500" ${activity.gradient === 'from-red-400 to-pink-500' ? 'selected' : ''}>أحمر إلى وردي</option>
+                                        <option value="from-purple-400 to-indigo-500" ${activity.gradient === 'from-purple-400 to-indigo-500' ? 'selected' : ''}>بنفسجي إلى نيلي</option>
+                                        <option value="from-teal-400 to-cyan-500" ${activity.gradient === 'from-teal-400 to-cyan-500' ? 'selected' : ''}>تركوازي إلى سماوي</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 font-semibold mb-2">وصف النشاط</label>
+                                <textarea name="description" rows="3" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">${activity.description}</textarea>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 font-semibold mb-2">تاريخ النشاط</label>
+                                <input type="date" name="date" value="${activity.date}" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="flex space-x-2 space-x-reverse">
+                                <button type="submit" class="btn-primary text-white px-6 py-2 rounded-lg">حفظ التغييرات</button>
+                                <button type="button" onclick="hideActivityForm()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg">إلغاء</button>
+                            </div>
+                        </form>
+                    </div>
+                `;
+                container.innerHTML = html;
+            } catch (error) {
+                console.error('Error editing activity:', error);
+                showCustomAlert('خطأ', 'حدث خطأ أثناء تحميل بيانات النشاط');
+            }
+        }
+        
+        function updateActivity(event, studentId, activityIndex) {
+            event.preventDefault();
+            
+            try {
+                if (!studentsData[studentId] || !studentsData[studentId].activities || !studentsData[studentId].activities[activityIndex]) {
+                    showCustomAlert('خطأ', 'لم يتم العثور على النشاط المحدد');
+                    return;
+                }
+                
+                const formData = new FormData(event.target);
+                
+                studentsData[studentId].activities[activityIndex] = {
+                    ...studentsData[studentId].activities[activityIndex],
+                    title: formData.get('title'),
+                    description: formData.get('description'),
+                    icon: formData.get('icon'),
+                    gradient: formData.get('gradient'),
+                    date: formData.get('date')
+                };
+                
+                showCustomAlert('تم التحديث', 'تم تحديث النشاط بنجاح');
+                hideActivityForm();
+                showActivityManagement();
+            } catch (error) {
+                console.error('Error updating activity:', error);
+                showCustomAlert('خطأ', 'حدث خطأ أثناء تحديث النشاط');
+            }
+        }
+        
+        function confirmDeleteActivity(studentId, activityIndex) {
+            try {
+                if (!studentsData[studentId] || !studentsData[studentId].activities || !studentsData[studentId].activities[activityIndex]) {
+                    showCustomAlert('خطأ', 'لم يتم العثور على النشاط المحدد');
+                    return;
+                }
+                
+                const activity = studentsData[studentId].activities[activityIndex];
+                const student = studentsData[studentId];
+                
+                showConfirmDialog(
+                    'تأكيد الحذف',
+                    `هل أنت متأكد من حذف النشاط "${activity.title}" للطالب ${student.name}؟ هذا الإجراء لا يمكن التراجع عنه.`,
+                    () => deleteActivity(studentId, activityIndex)
+                );
+            } catch (error) {
+                console.error('Error confirming delete:', error);
+                showCustomAlert('خطأ', 'حدث خطأ أثناء تحضير عملية الحذف');
+            }
+        }
+        
+        function deleteActivity(studentId, activityIndex) {
+            try {
+                if (!studentsData[studentId] || !studentsData[studentId].activities || !studentsData[studentId].activities[activityIndex]) {
+                    showCustomAlert('خطأ', 'لم يتم العثور على النشاط المحدد');
+                    return;
+                }
+                
+                const activityTitle = studentsData[studentId].activities[activityIndex].title;
+                studentsData[studentId].activities.splice(activityIndex, 1);
+                showCustomAlert('تم الحذف', `تم حذف النشاط "${activityTitle}" بنجاح`);
+                showActivityManagement();
+            } catch (error) {
+                console.error('Error deleting activity:', error);
+                showCustomAlert('خطأ', 'حدث خطأ أثناء حذف النشاط');
+            }
+        }
+        
+        function viewActivityMediaAdmin(studentId, activityIndex) {
+            try {
+                if (!studentsData[studentId] || !studentsData[studentId].activities || !studentsData[studentId].activities[activityIndex]) {
+                    showCustomAlert('خطأ', 'لم يتم العثور على النشاط المحدد');
+                    return;
+                }
+                
+                const activity = studentsData[studentId].activities[activityIndex];
+                
+                if (!activity.media || activity.media.length === 0) {
+                    showCustomAlert('لا توجد ملفات', 'لا توجد ملفات مرفقة مع هذا النشاط');
+                    return;
+                }
+                
+                // Create temporary student object for the media viewer
+                const tempStudent = { activities: [activity] };
+                viewActivityMedia(0, tempStudent);
+            } catch (error) {
+                console.error('Error viewing media:', error);
+                showCustomAlert('خطأ', 'حدث خطأ أثناء عرض الملفات');
+            }
+        }
+        
+        function showNotificationManagement() {
+            const content = document.getElementById('adminContent');
+            
+            let html = `
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">🔔 إدارة الإشعارات</h3>
+                </div>
+                <form onsubmit="sendNotification(event)" class="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+                    <h4 class="text-lg font-bold mb-4">إرسال إشعار جديد</h4>
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">نوع الإشعار</label>
+                            <select name="type" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="تنبيه">تنبيه</option>
+                                <option value="تهنئة">تهنئة</option>
+                                <option value="تنويه">تنويه دراسي</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">الطالب المستهدف</label>
+                            <select name="student" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="all">جميع الطلاب</option>
+            `;
+            
+            Object.keys(studentsData).forEach(studentId => {
+                const student = studentsData[studentId];
+                html += `<option value="${studentId}">${student.name}</option>`;
+            });
+            
+            html += `
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 font-semibold mb-2">نص الإشعار</label>
+                        <textarea name="message" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary text-white px-6 py-2 rounded-lg">إرسال الإشعار</button>
+                </form>
+            `;
+            
+            content.innerHTML = html;
+        }
+        
+        function sendNotification(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const type = formData.get('type');
+            const studentId = formData.get('student');
+            const message = formData.get('message');
+            const date = new Date().toISOString().split('T')[0];
+            
+            const notification = { type, message, date };
+            
+            if (studentId === 'all') {
+                Object.keys(studentsData).forEach(id => {
+                    studentsData[id].notifications.unshift(notification);
+                });
+            } else {
+                studentsData[studentId].notifications.unshift(notification);
+            }
+            
+            showCustomAlert('تم الإرسال', 'تم إرسال الإشعار بنجاح');
+            event.target.reset();
+        }
+        
+        // Loading dialog functions
+        function showLoadingDialog(title, message) {
+            const loadingDiv = document.createElement('div');
+            loadingDiv.id = 'uploadLoading';
+            loadingDiv.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            loadingDiv.innerHTML = `
+                <div class="bg-white rounded-lg p-6 text-center">
+                    <div class="text-4xl mb-4">📤</div>
+                    <h3 class="text-lg font-bold mb-2">${title}</h3>
+                    <div class="w-64 bg-gray-200 rounded-full h-2 mb-2">
+                        <div id="uploadProgress" class="bg-blue-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600">${message}</p>
+                </div>
+            `;
+            document.body.appendChild(loadingDiv);
+        }
+        
+        function updateLoadingProgress(progress) {
+            const progressBar = document.getElementById('uploadProgress');
+            if (progressBar) {
+                progressBar.style.width = progress + '%';
+            }
+        }
+        
+        function hideLoadingDialog() {
+            const loadingElement = document.getElementById('uploadLoading');
+            if (loadingElement) {
+                loadingElement.remove();
+            }
+        }
+        
+        // Utility functions
+        function showCustomAlert(title, message) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            alertDiv.innerHTML = `
+                <div class="bg-white rounded-lg p-6 max-w-sm mx-4 text-center">
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">${title}</h3>
+                    <p class="text-gray-600 mb-4">${message}</p>
+                    <button onclick="this.closest('.fixed').remove()" class="btn-primary text-white px-4 py-2 rounded-lg">
+                        موافق
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(alertDiv);
+        }
+        
+        function showConfirmDialog(title, message, onConfirm) {
+            const confirmDiv = document.createElement('div');
+            confirmDiv.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            confirmDiv.innerHTML = `
+                <div class="bg-white rounded-lg p-6 max-w-sm mx-4 text-center">
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">${title}</h3>
+                    <p class="text-gray-600 mb-4">${message}</p>
+                    <div class="flex space-x-2 space-x-reverse justify-center">
+                        <button onclick="confirmAction()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg">
+                            تأكيد
+                        </button>
+                        <button onclick="this.closest('.fixed').remove()" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg">
+                            إلغاء
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Add confirm action function
+            window.confirmAction = function() {
+                onConfirm();
+                confirmDiv.remove();
+                delete window.confirmAction;
+            };
+            
+            document.body.appendChild(confirmDiv);
+        }
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            showWelcome();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'995067b36175aa2c',t:'MTc2MTU0OTM1Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
